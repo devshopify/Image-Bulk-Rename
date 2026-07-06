@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopify 素材导出工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Shopify 素材导出工具
+        </h1>
+        <small><a href="../index.html">图片批量重命名</a></small>
+        <div class="upload-section">
+            <input type="file" id="jsonFileInput" accept=".json">
+            <label for="jsonFileInput" class="button">选择 JSON 文件</label>
+            <span id="fileNameDisplay">未选择文件</span>
+        </div>
+        <div class="json-input-section">
+            <textarea id="jsonTextInput" placeholder="或在此处粘贴 JSON 内容" rows="10"></textarea>
+            <button id="parseJsonBtn" class="button primary">解析 JSON</button>
+        </div>
+        <div class="shopify-prefix-section">
+            <label for="shopifyPrefixInput">Shopify 图片前缀 (例如: https://cdn.shopify.com/.../files/)</label>
+            <input type="text" id="shopifyPrefixInput" placeholder="请输入 Shopify 图片 CDN 前缀">
+        </div>
+        <div class="controls">
+            <button id="downloadAllBtn" class="button primary" disabled>下载全部</button>
+            <button id="downloadSelectedBtn" class="button" disabled>下载选中</button>
+        </div>
+        <div class="table-container">
+            <table id="assetTable">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAllCheckbox"></th>
+                        <th>预览</th>
+                        <th>文件名</th>
+                        <th>下载</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Assets will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
@@ -46,6 +47,10 @@
             gap: 0.6rem;
         }
 
+        .header h1 a {
+            color: white;
+        }
+
         .header h1::before {
             content: "🖼️";
             font-size: 1.8rem;
@@ -83,7 +88,8 @@
             color: #5b6e8c;
         }
 
-        .config-group input, .config-group select {
+        .config-group input,
+        .config-group select {
             background: white;
             border: 1px solid #cfdee9;
             padding: 0.6rem 0.8rem;
@@ -93,9 +99,10 @@
             outline: none;
         }
 
-        .config-group input:focus, .config-group select:focus {
+        .config-group input:focus,
+        .config-group select:focus {
             border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
         }
 
         .action-buttons {
@@ -123,7 +130,7 @@
         .btn-primary {
             background: #3b82f6;
             color: white;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
 
         .btn-primary:hover {
@@ -204,7 +211,8 @@
             min-width: 700px;
         }
 
-        .file-table th, .file-table td {
+        .file-table th,
+        .file-table td {
             padding: 0.9rem 0.6rem;
             text-align: left;
             border-bottom: 1px solid #eef2f6;
@@ -223,7 +231,7 @@
             object-fit: cover;
             border-radius: 8px;
             background: #f1f5f9;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
 
         .new-name-preview {
@@ -248,10 +256,12 @@
             transition: all 0.1s;
             color: #5b6e8c;
         }
+
         .order-btn:hover {
             background: #e2e8f0;
             color: #0f172a;
         }
+
         .delete-btn {
             background: none;
             border: none;
@@ -262,10 +272,12 @@
             padding: 0.2rem 0.5rem;
             border-radius: 30px;
         }
+
         .delete-btn:hover {
             color: #dc2626;
             background: #fee2e2;
         }
+
         .action-cell {
             white-space: nowrap;
         }
@@ -282,7 +294,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(4px);
             display: flex;
             align-items: center;
@@ -313,8 +325,13 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         footer {
@@ -330,13 +347,16 @@
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .action-buttons {
                 margin-left: 0;
                 justify-content: stretch;
             }
+
             .config-group {
                 width: 100%;
             }
+
             .action-cell {
                 display: flex;
                 gap: 4px;
@@ -344,241 +364,244 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <div class="header">
-        <h1>图片批量重命名工具</h1>
-        <p>选择图片 → 调整顺序 → 设置前缀+序号 → 打包下载ZIP 或 逐个下载图片 (不打包)</p>
-    </div>
-
-    <div class="toolbar">
-        <div class="config-group">
-            <label>📝 前缀名称</label>
-            <input type="text" id="prefixInput" placeholder="例: 旅行照片" value="image">
+    <div class="container">
+        <div class="header">
+            <h1>图片批量重命名工具 <small><a href="./shopify-migrate-helper-production/index.html">图片导出工具</a></small></h1>
+            <p>选择图片 → 调整顺序 → 设置前缀+序号 → 打包下载ZIP 或 逐个下载图片 (不打包)</p>
         </div>
-        <div class="config-group">
-            <label>🔢 起始序号</label>
-            <input type="number" id="startNum" value="1" min="0" max="9999" step="1">
+
+        <div class="toolbar">
+            <div class="config-group">
+                <label>📝 前缀名称</label>
+                <input type="text" id="prefixInput" placeholder="例: 旅行照片" value="image">
+            </div>
+            <div class="config-group">
+                <label>🔢 起始序号</label>
+                <input type="number" id="startNum" value="1" min="0" max="9999" step="1">
+            </div>
+            <div class="config-group">
+                <label>🔢 序号位数</label>
+                <select id="digitsSelect">
+                    <option value="1">1 (1,2,3...)</option>
+                    <option value="2" selected>2 (01,02...)</option>
+                    <option value="3">3 (001,002...)</option>
+                    <option value="4">4 (0001,0002...)</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-outline" id="sortByNameBtn">📂 按文件名排序</button>
+                <button class="btn btn-outline" id="clearAllBtn">🗑️ 清空全部</button>
+                <button class="btn btn-outline" id="downloadEachBtn">📥 逐个下载 (不打包)</button>
+                <button class="btn btn-primary" id="downloadBtn">✨ 打包下载 ZIP</button>
+            </div>
         </div>
-        <div class="config-group">
-            <label>🔢 序号位数</label>
-            <select id="digitsSelect">
-                <option value="1">1 (1,2,3...)</option>
-                <option value="2" selected>2 (01,02...)</option>
-                <option value="3">3 (001,002...)</option>
-                <option value="4">4 (0001,0002...)</option>
-            </select>
+
+        <!-- 拖拽/点击上传区 -->
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📸</div>
+            <p>点击或拖拽图片至此区域</p>
+            <small>支持 JPG, PNG, GIF, WebP, BMP 等 (可多选)</small>
+            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
         </div>
-        <div class="action-buttons">
-            <button class="btn btn-outline" id="sortByNameBtn">📂 按文件名排序</button>
-            <button class="btn btn-outline" id="clearAllBtn">🗑️ 清空全部</button>
-            <button class="btn btn-outline" id="downloadEachBtn">📥 逐个下载 (不打包)</button>
-            <button class="btn btn-primary" id="downloadBtn">✨ 打包下载 ZIP</button>
+
+        <div class="stats-bar">
+            <span>📷 图片总数: <strong id="totalCount">0</strong></span>
+            <span>💡 重命名后文件名: <span id="examplePreview">前缀+序号.扩展名</span></span>
+        </div>
+
+        <div class="file-table-wrapper">
+            <table class="file-table" id="fileTable">
+                <thead>
+                    <tr>
+                        <th>预览</th>
+                        <th>原文件名</th>
+                        <th>📌 新文件名 (下载名称)</th>
+                        <th style="width: 100px">调整顺序</th>
+                        <th style="width: 60px">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="empty-message">
+                        <td colspan="5">暂无图片，请先添加图片文件</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <footer>所有处理均在本地完成，图片不会上传至服务器。<br>使用 ↑ ↓ 按钮调整图片顺序，序号会实时更新。</footer>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-card">
+            <div class="spinner"></div>
+            <p>正在生成压缩包...</p>
+            <small>请稍后，图片数量较多时可能需要几秒</small>
         </div>
     </div>
 
-    <!-- 拖拽/点击上传区 -->
-    <div class="upload-area" id="uploadArea">
-        <div class="upload-icon">📸</div>
-        <p>点击或拖拽图片至此区域</p>
-        <small>支持 JPG, PNG, GIF, WebP, BMP 等 (可多选)</small>
-        <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
-    </div>
+    <script>
+        // ---------- 全局变量 ----------
+        let filesArray = [];          // 存储文件对象 { id, file, originalName, ext, previewURL }
+        let nextId = 1;
 
-    <div class="stats-bar">
-        <span>📷 图片总数: <strong id="totalCount">0</strong></span>
-        <span>💡 重命名后文件名: <span id="examplePreview">前缀+序号.扩展名</span></span>
-    </div>
+        // DOM 元素
+        const prefixInput = document.getElementById('prefixInput');
+        const startNumInput = document.getElementById('startNum');
+        const digitsSelect = document.getElementById('digitsSelect');
+        const sortByNameBtn = document.getElementById('sortByNameBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const downloadEachBtn = document.getElementById('downloadEachBtn');
+        const fileInput = document.getElementById('fileInput');
+        const uploadArea = document.getElementById('uploadArea');
+        const tableBody = document.getElementById('tableBody');
+        const totalCountSpan = document.getElementById('totalCount');
+        const examplePreviewSpan = document.getElementById('examplePreview');
+        const loadingOverlay = document.getElementById('loadingOverlay');
 
-    <div class="file-table-wrapper">
-        <table class="file-table" id="fileTable">
-            <thead>
-                <tr>
-                    <th>预览</th>
-                    <th>原文件名</th>
-                    <th>📌 新文件名 (下载名称)</th>
-                    <th style="width: 100px">调整顺序</th>
-                    <th style="width: 60px">操作</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                <tr class="empty-message"><td colspan="5">暂无图片，请先添加图片文件</td></tr>
-            </tbody>
-        </table>
-    </div>
-    <footer>所有处理均在本地完成，图片不会上传至服务器。<br>使用 ↑ ↓ 按钮调整图片顺序，序号会实时更新。</footer>
-</div>
-
-<div id="loadingOverlay" class="loading-overlay">
-    <div class="loading-card">
-        <div class="spinner"></div>
-        <p>正在生成压缩包...</p>
-        <small>请稍后，图片数量较多时可能需要几秒</small>
-    </div>
-</div>
-
-<script>
-    // ---------- 全局变量 ----------
-    let filesArray = [];          // 存储文件对象 { id, file, originalName, ext, previewURL }
-    let nextId = 1;
-
-    // DOM 元素
-    const prefixInput = document.getElementById('prefixInput');
-    const startNumInput = document.getElementById('startNum');
-    const digitsSelect = document.getElementById('digitsSelect');
-    const sortByNameBtn = document.getElementById('sortByNameBtn');
-    const clearAllBtn = document.getElementById('clearAllBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const downloadEachBtn = document.getElementById('downloadEachBtn');
-    const fileInput = document.getElementById('fileInput');
-    const uploadArea = document.getElementById('uploadArea');
-    const tableBody = document.getElementById('tableBody');
-    const totalCountSpan = document.getElementById('totalCount');
-    const examplePreviewSpan = document.getElementById('examplePreview');
-    const loadingOverlay = document.getElementById('loadingOverlay');
-
-    // ---------- 辅助函数 ----------
-    function sanitizeFilename(name) {
-        return name.replace(/[\\/:*?"<>|]/g, '').trim() || "image";
-    }
-
-    function getFileExtension(file, originalName) {
-        const lastDot = originalName.lastIndexOf('.');
-        if (lastDot !== -1 && lastDot < originalName.length - 1) {
-            let ext = originalName.slice(lastDot).toLowerCase();
-            if (ext.length <= 5) return ext;
+        // ---------- 辅助函数 ----------
+        function sanitizeFilename(name) {
+            return name.replace(/[\\/:*?"<>|]/g, '').trim() || "image";
         }
-        const mime = file.type;
-        const mimeMap = {
-            'image/jpeg': '.jpg',
-            'image/png': '.png',
-            'image/gif': '.gif',
-            'image/webp': '.webp',
-            'image/bmp': '.bmp',
-            'image/svg+xml': '.svg',
-            'image/tiff': '.tiff'
-        };
-        if (mimeMap[mime]) return mimeMap[mime];
-        return '.jpg';
-    }
 
-    function generateNewFileName(fileItem, idx, prefix, startNum, digits) {
-        let cleanPrefix = sanitizeFilename(prefix);
-        if (cleanPrefix === "") cleanPrefix = "image";
-        const serialNum = startNum + idx;
-        let paddedNum = serialNum.toString();
-        const digitsNum = parseInt(digits, 10);
-        if (digitsNum > 1) {
-            paddedNum = serialNum.toString().padStart(digitsNum, '0');
-        }
-        const ext = fileItem.ext;
-        return `${cleanPrefix}${paddedNum}${ext}`;
-    }
-
-    function revokeAllUrls(arr) {
-        arr.forEach(item => {
-            if (item.previewURL) {
-                URL.revokeObjectURL(item.previewURL);
-                item.previewURL = null;
+        function getFileExtension(file, originalName) {
+            const lastDot = originalName.lastIndexOf('.');
+            if (lastDot !== -1 && lastDot < originalName.length - 1) {
+                let ext = originalName.slice(lastDot).toLowerCase();
+                if (ext.length <= 5) return ext;
             }
-        });
-    }
-
-    function clearAllImages() {
-        revokeAllUrls(filesArray);
-        filesArray = [];
-        renderTable();
-    }
-
-    function deleteImageById(id) {
-        const index = filesArray.findIndex(item => item.id === id);
-        if (index !== -1) {
-            const removed = filesArray[index];
-            if (removed.previewURL) URL.revokeObjectURL(removed.previewURL);
-            filesArray.splice(index, 1);
-            renderTable();
+            const mime = file.type;
+            const mimeMap = {
+                'image/jpeg': '.jpg',
+                'image/png': '.png',
+                'image/gif': '.gif',
+                'image/webp': '.webp',
+                'image/bmp': '.bmp',
+                'image/svg+xml': '.svg',
+                'image/tiff': '.tiff'
+            };
+            if (mimeMap[mime]) return mimeMap[mime];
+            return '.jpg';
         }
-    }
 
-    // 顺序调整函数
-    function moveUp(index) {
-        if (index <= 0) return;
-        [filesArray[index - 1], filesArray[index]] = [filesArray[index], filesArray[index - 1]];
-        renderTable();
-    }
-
-    function moveDown(index) {
-        if (index >= filesArray.length - 1) return;
-        [filesArray[index + 1], filesArray[index]] = [filesArray[index], filesArray[index + 1]];
-        renderTable();
-    }
-
-    function addFiles(newFileList) {
-        if (!newFileList || newFileList.length === 0) return;
-        const added = [];
-        for (let i = 0; i < newFileList.length; i++) {
-            const file = newFileList[i];
-            if (!file.type.startsWith('image/')) {
-                alert(`已跳过非图片文件: ${file.name}`);
-                continue;
+        function generateNewFileName(fileItem, idx, prefix, startNum, digits) {
+            let cleanPrefix = sanitizeFilename(prefix);
+            if (cleanPrefix === "") cleanPrefix = "image";
+            const serialNum = startNum + idx;
+            let paddedNum = serialNum.toString();
+            const digitsNum = parseInt(digits, 10);
+            if (digitsNum > 1) {
+                paddedNum = serialNum.toString().padStart(digitsNum, '0');
             }
-            const ext = getFileExtension(file, file.name);
-            const previewURL = URL.createObjectURL(file);
-            const id = nextId++;
-            added.push({
-                id,
-                file,
-                originalName: file.name,
-                ext,
-                previewURL
+            const ext = fileItem.ext;
+            return `${cleanPrefix}${paddedNum}${ext}`;
+        }
+
+        function revokeAllUrls(arr) {
+            arr.forEach(item => {
+                if (item.previewURL) {
+                    URL.revokeObjectURL(item.previewURL);
+                    item.previewURL = null;
+                }
             });
         }
-        if (added.length === 0) return;
-        filesArray.push(...added);
-        renderTable();
-    }
 
-    function sortByName() {
-        if (filesArray.length === 0) return;
-        filesArray.sort((a, b) => {
-            return a.originalName.localeCompare(b.originalName, undefined, {numeric: true});
-        });
-        renderTable();
-    }
-
-    function getCurrentConfig() {
-        let prefix = prefixInput.value;
-        if (prefix === undefined) prefix = "image";
-        let startNum = parseInt(startNumInput.value, 10);
-        if (isNaN(startNum)) startNum = 1;
-        if (startNum < 0) startNum = 0;
-        if (startNum > 9999) startNum = 9999;
-        const digits = digitsSelect.value;
-        return { prefix, startNum, digits };
-    }
-
-    function renderTable() {
-        const { prefix, startNum, digits } = getCurrentConfig();
-        totalCountSpan.innerText = filesArray.length;
-        
-        if (filesArray.length > 0) {
-            const demoItem = filesArray[0];
-            const demoNewName = generateNewFileName(demoItem, 0, prefix, startNum, digits);
-            examplePreviewSpan.innerText = demoNewName;
-        } else {
-            examplePreviewSpan.innerText = "前缀+序号.扩展名";
+        function clearAllImages() {
+            revokeAllUrls(filesArray);
+            filesArray = [];
+            renderTable();
         }
 
-        if (filesArray.length === 0) {
-            tableBody.innerHTML = `<tr class="empty-message"><td colspan="5">✨ 暂无图片，请点击上方区域添加图片文件</td></tr>`;
-            return;
+        function deleteImageById(id) {
+            const index = filesArray.findIndex(item => item.id === id);
+            if (index !== -1) {
+                const removed = filesArray[index];
+                if (removed.previewURL) URL.revokeObjectURL(removed.previewURL);
+                filesArray.splice(index, 1);
+                renderTable();
+            }
         }
 
-        let html = '';
-        filesArray.forEach((item, idx) => {
-            const newFileName = generateNewFileName(item, idx, prefix, startNum, digits);
-            html += `
+        // 顺序调整函数
+        function moveUp(index) {
+            if (index <= 0) return;
+            [filesArray[index - 1], filesArray[index]] = [filesArray[index], filesArray[index - 1]];
+            renderTable();
+        }
+
+        function moveDown(index) {
+            if (index >= filesArray.length - 1) return;
+            [filesArray[index + 1], filesArray[index]] = [filesArray[index], filesArray[index + 1]];
+            renderTable();
+        }
+
+        function addFiles(newFileList) {
+            if (!newFileList || newFileList.length === 0) return;
+            const added = [];
+            for (let i = 0; i < newFileList.length; i++) {
+                const file = newFileList[i];
+                if (!file.type.startsWith('image/')) {
+                    alert(`已跳过非图片文件: ${file.name}`);
+                    continue;
+                }
+                const ext = getFileExtension(file, file.name);
+                const previewURL = URL.createObjectURL(file);
+                const id = nextId++;
+                added.push({
+                    id,
+                    file,
+                    originalName: file.name,
+                    ext,
+                    previewURL
+                });
+            }
+            if (added.length === 0) return;
+            filesArray.push(...added);
+            renderTable();
+        }
+
+        function sortByName() {
+            if (filesArray.length === 0) return;
+            filesArray.sort((a, b) => {
+                return a.originalName.localeCompare(b.originalName, undefined, { numeric: true });
+            });
+            renderTable();
+        }
+
+        function getCurrentConfig() {
+            let prefix = prefixInput.value;
+            if (prefix === undefined) prefix = "image";
+            let startNum = parseInt(startNumInput.value, 10);
+            if (isNaN(startNum)) startNum = 1;
+            if (startNum < 0) startNum = 0;
+            if (startNum > 9999) startNum = 9999;
+            const digits = digitsSelect.value;
+            return { prefix, startNum, digits };
+        }
+
+        function renderTable() {
+            const { prefix, startNum, digits } = getCurrentConfig();
+            totalCountSpan.innerText = filesArray.length;
+
+            if (filesArray.length > 0) {
+                const demoItem = filesArray[0];
+                const demoNewName = generateNewFileName(demoItem, 0, prefix, startNum, digits);
+                examplePreviewSpan.innerText = demoNewName;
+            } else {
+                examplePreviewSpan.innerText = "前缀+序号.扩展名";
+            }
+
+            if (filesArray.length === 0) {
+                tableBody.innerHTML = `<tr class="empty-message"><td colspan="5">✨ 暂无图片，请点击上方区域添加图片文件</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            filesArray.forEach((item, idx) => {
+                const newFileName = generateNewFileName(item, idx, prefix, startNum, digits);
+                html += `
                 <tr data-idx="${idx}">
                     <td><img class="preview-img" src="${item.previewURL}" alt="预览" loading="lazy"></td>
                     <td style="max-width: 220px; word-break: break-all;" title="${escapeHtml(item.originalName)}">${truncate(item.originalName, 40)}</td>
@@ -592,200 +615,201 @@
                     </td>
                 </tr>
             `;
-        });
-        tableBody.innerHTML = html;
-
-        // 绑定移动按钮事件
-        document.querySelectorAll('.move-up').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const idx = parseInt(btn.getAttribute('data-idx'), 10);
-                if (!isNaN(idx)) moveUp(idx);
             });
-        });
-        document.querySelectorAll('.move-down').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const idx = parseInt(btn.getAttribute('data-idx'), 10);
-                if (!isNaN(idx)) moveDown(idx);
+            tableBody.innerHTML = html;
+
+            // 绑定移动按钮事件
+            document.querySelectorAll('.move-up').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = parseInt(btn.getAttribute('data-idx'), 10);
+                    if (!isNaN(idx)) moveUp(idx);
+                });
             });
-        });
-        document.querySelectorAll('.delete-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const id = parseInt(btn.getAttribute('data-id'), 10);
-                deleteImageById(id);
+            document.querySelectorAll('.move-down').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = parseInt(btn.getAttribute('data-idx'), 10);
+                    if (!isNaN(idx)) moveDown(idx);
+                });
             });
-        });
-    }
-
-    function escapeHtml(str) {
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
-    }
-
-    function truncate(str, len) {
-        if (str.length <= len) return str;
-        return str.slice(0, len-2) + '..';
-    }
-
-    function bindConfigEvents() {
-        const update = () => renderTable();
-        prefixInput.addEventListener('input', update);
-        startNumInput.addEventListener('input', update);
-        digitsSelect.addEventListener('change', update);
-    }
-
-    // ---------- 打包下载 (ZIP) ----------
-    async function handleDownloadZip() {
-        if (filesArray.length === 0) {
-            alert('❌ 没有图片，请先添加图片文件。');
-            return;
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.getAttribute('data-id'), 10);
+                    deleteImageById(id);
+                });
+            });
         }
-        const { prefix, startNum, digits } = getCurrentConfig();
-        if (prefix.trim() === "") {
-            if(confirm("前缀为空，将使用默认前缀 'image'，是否继续？")){
-                // 继续
-            } else {
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function truncate(str, len) {
+            if (str.length <= len) return str;
+            return str.slice(0, len - 2) + '..';
+        }
+
+        function bindConfigEvents() {
+            const update = () => renderTable();
+            prefixInput.addEventListener('input', update);
+            startNumInput.addEventListener('input', update);
+            digitsSelect.addEventListener('change', update);
+        }
+
+        // ---------- 打包下载 (ZIP) ----------
+        async function handleDownloadZip() {
+            if (filesArray.length === 0) {
+                alert('❌ 没有图片，请先添加图片文件。');
                 return;
             }
-        }
-        loadingOverlay.style.visibility = 'visible';
-        loadingOverlay.style.opacity = '1';
-        downloadBtn.disabled = true;
-        
-        try {
-            const zip = new JSZip();
-            let validCount = 0;
-            for (let i = 0; i < filesArray.length; i++) {
-                const item = filesArray[i];
-                const newName = generateNewFileName(item, i, prefix, startNum, digits);
-                const safeName = newName.replace(/[/\\]/g, '_');
-                zip.file(safeName, item.file);
-                validCount++;
+            const { prefix, startNum, digits } = getCurrentConfig();
+            if (prefix.trim() === "") {
+                if (confirm("前缀为空，将使用默认前缀 'image'，是否继续？")) {
+                    // 继续
+                } else {
+                    return;
+                }
             }
-            if (validCount === 0) throw new Error("没有有效图片可打包");
-            const zipBlob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
-            const zipName = `${sanitizeFilename(prefix)}_重命名图片包.zip`;
-            saveAs(zipBlob, zipName);
-        } catch (err) {
-            console.error(err);
-            alert("打包失败: " + (err.message || "未知错误"));
-        } finally {
-            loadingOverlay.style.visibility = 'hidden';
-            loadingOverlay.style.opacity = '0';
-            downloadBtn.disabled = false;
-        }
-    }
+            loadingOverlay.style.visibility = 'visible';
+            loadingOverlay.style.opacity = '1';
+            downloadBtn.disabled = true;
 
-    // ---------- 逐个下载 (不打包) ----------
-    async function handleDownloadEach() {
-        if (filesArray.length === 0) {
-            alert('❌ 没有图片，请先添加图片文件。');
-            return;
+            try {
+                const zip = new JSZip();
+                let validCount = 0;
+                for (let i = 0; i < filesArray.length; i++) {
+                    const item = filesArray[i];
+                    const newName = generateNewFileName(item, i, prefix, startNum, digits);
+                    const safeName = newName.replace(/[/\\]/g, '_');
+                    zip.file(safeName, item.file);
+                    validCount++;
+                }
+                if (validCount === 0) throw new Error("没有有效图片可打包");
+                const zipBlob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
+                const zipName = `${sanitizeFilename(prefix)}_重命名图片包.zip`;
+                saveAs(zipBlob, zipName);
+            } catch (err) {
+                console.error(err);
+                alert("打包失败: " + (err.message || "未知错误"));
+            } finally {
+                loadingOverlay.style.visibility = 'hidden';
+                loadingOverlay.style.opacity = '0';
+                downloadBtn.disabled = false;
+            }
         }
-        const { prefix, startNum, digits } = getCurrentConfig();
-        if (prefix.trim() === "") {
-            if(confirm("前缀为空，将使用默认前缀 'image'，是否继续？")){
-                // 继续
-            } else {
+
+        // ---------- 逐个下载 (不打包) ----------
+        async function handleDownloadEach() {
+            if (filesArray.length === 0) {
+                alert('❌ 没有图片，请先添加图片文件。');
                 return;
             }
-        }
-        const total = filesArray.length;
-        const confirmMsg = `将逐个下载 ${total} 个图片，每个文件都会弹出“保存”对话框。\n是否继续？\n（请确保浏览器允许本网站下载多个文件）`;
-        if (!confirm(confirmMsg)) return;
-        
-        downloadEachBtn.disabled = true;
-        let successCount = 0;
-        
-        try {
-            for (let i = 0; i < filesArray.length; i++) {
-                const item = filesArray[i];
-                const newName = generateNewFileName(item, i, prefix, startNum, digits);
-                const safeName = newName.replace(/[/\\]/g, '_');
-                const url = URL.createObjectURL(item.file);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = safeName;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                successCount++;
-                await new Promise(r => setTimeout(r, 120));
+            const { prefix, startNum, digits } = getCurrentConfig();
+            if (prefix.trim() === "") {
+                if (confirm("前缀为空，将使用默认前缀 'image'，是否继续？")) {
+                    // 继续
+                } else {
+                    return;
+                }
             }
-            alert(`✅ 已触发 ${successCount} 个图片的下载。\n如果部分文件未弹出对话框，请检查浏览器设置。`);
-        } catch (err) {
-            console.error(err);
-            alert("逐个下载过程中出现错误: " + err.message);
-        } finally {
-            downloadEachBtn.disabled = false;
-        }
-    }
+            const total = filesArray.length;
+            const confirmMsg = `将逐个下载 ${total} 个图片，每个文件都会弹出“保存”对话框。\n是否继续？\n（请确保浏览器允许本网站下载多个文件）`;
+            if (!confirm(confirmMsg)) return;
 
-    // ---------- 拖拽上传 & 点击上传 ----------
-    function setupUpload() {
-        const fileInputElem = fileInput;
-        const area = uploadArea;
-        
-        area.addEventListener('click', () => {
-            fileInputElem.click();
-        });
-        
-        fileInputElem.addEventListener('change', (e) => {
-            if (e.target.files && e.target.files.length) {
-                addFiles(e.target.files);
-                fileInputElem.value = '';
-            }
-        });
-        
-        area.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            area.classList.add('drag-over');
-        });
-        area.addEventListener('dragleave', () => {
-            area.classList.remove('drag-over');
-        });
-        area.addEventListener('drop', (e) => {
-            e.preventDefault();
-            area.classList.remove('drag-over');
-            const items = e.dataTransfer.files;
-            if (items && items.length) {
-                addFiles(items);
-            }
-        });
-    }
+            downloadEachBtn.disabled = true;
+            let successCount = 0;
 
-    sortByNameBtn.addEventListener('click', () => {
-        if (filesArray.length) sortByName();
-        else alert("暂无图片可排序");
-    });
-    clearAllBtn.addEventListener('click', () => {
-        if (filesArray.length && confirm("⚠️ 确定要清空所有图片吗？")) {
-            clearAllImages();
-        } else if(filesArray.length === 0){
-            alert("已经没有图片了");
+            try {
+                for (let i = 0; i < filesArray.length; i++) {
+                    const item = filesArray[i];
+                    const newName = generateNewFileName(item, i, prefix, startNum, digits);
+                    const safeName = newName.replace(/[/\\]/g, '_');
+                    const url = URL.createObjectURL(item.file);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = safeName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    successCount++;
+                    await new Promise(r => setTimeout(r, 120));
+                }
+                alert(`✅ 已触发 ${successCount} 个图片的下载。\n如果部分文件未弹出对话框，请检查浏览器设置。`);
+            } catch (err) {
+                console.error(err);
+                alert("逐个下载过程中出现错误: " + err.message);
+            } finally {
+                downloadEachBtn.disabled = false;
+            }
         }
-    });
-    downloadBtn.addEventListener('click', handleDownloadZip);
-    downloadEachBtn.addEventListener('click', handleDownloadEach);
-    
-    window.addEventListener('beforeunload', () => {
-        revokeAllUrls(filesArray);
-    });
-    
-    function init() {
-        bindConfigEvents();
-        setupUpload();
-        renderTable();
-    }
-    
-    init();
-</script>
+
+        // ---------- 拖拽上传 & 点击上传 ----------
+        function setupUpload() {
+            const fileInputElem = fileInput;
+            const area = uploadArea;
+
+            area.addEventListener('click', () => {
+                fileInputElem.click();
+            });
+
+            fileInputElem.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files.length) {
+                    addFiles(e.target.files);
+                    fileInputElem.value = '';
+                }
+            });
+
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.classList.add('drag-over');
+            });
+            area.addEventListener('dragleave', () => {
+                area.classList.remove('drag-over');
+            });
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('drag-over');
+                const items = e.dataTransfer.files;
+                if (items && items.length) {
+                    addFiles(items);
+                }
+            });
+        }
+
+        sortByNameBtn.addEventListener('click', () => {
+            if (filesArray.length) sortByName();
+            else alert("暂无图片可排序");
+        });
+        clearAllBtn.addEventListener('click', () => {
+            if (filesArray.length && confirm("⚠️ 确定要清空所有图片吗？")) {
+                clearAllImages();
+            } else if (filesArray.length === 0) {
+                alert("已经没有图片了");
+            }
+        });
+        downloadBtn.addEventListener('click', handleDownloadZip);
+        downloadEachBtn.addEventListener('click', handleDownloadEach);
+
+        window.addEventListener('beforeunload', () => {
+            revokeAllUrls(filesArray);
+        });
+
+        function init() {
+            bindConfigEvents();
+            setupUpload();
+            renderTable();
+        }
+
+        init();
+    </script>
 </body>
+
 </html>
